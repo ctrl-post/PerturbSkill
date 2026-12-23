@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perturbskill"
+version = "0.2.0"
+description = "PerturbSkill: A Dependency-Aware Multi-Agent Framework for Evidence-Grounded Perturbation Database Auditing"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["v2"]
+
+[tool.ruff]
+line-length = 88

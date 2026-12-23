@@ -1,0 +1,30 @@
+# Strict allowlist: track ONLY PerturbSkill core code, composable Skills,
+# prompts, database builder, and one self-contained test example.
+*
+
+# Root project files
+!.gitignore
+!README.md
+!pyproject.toml
+
+# Core PerturbSkill framework, prompts, ledger & deterministic verifier
+!v2/
+!v2/perturbskill_v2/
+!v2/perturbskill_v2/*.py
+
+# Composable domain Skills
+!v2/skills/
+!v2/skills/*.md
+
+# Ablation & variable-condition evaluation runner
+!v2_ext/
+!v2_ext/runner_ext.py
+
+# Read-only PerturbQA CSV-to-SQLite ingestion script
+!work/
+!work/audit_perturbqa_csv.py
+
+# Single self-contained test example (Paper Figure 4: V2-TEST-T3-03)
+!examples/
+!examples/t3_03_example.json
+!examples/run_example.py

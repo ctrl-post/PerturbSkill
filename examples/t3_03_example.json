@@ -1,0 +1,718 @@
+{
+  "task_id": "V2-TEST-T3-03",
+  "task_type": "V2-T3",
+  "description": "Cross-cell conditional perturbation audit (Paper Figure 4 case study): ELP5 vs. TUBB2A across 10 candidate genes in K562 (Stage 1) with conditional transfer to RPE1 (Stage 2) strictly for Stage-1 co-DE genes (G_trig).",
+  "query": "Perform a two-stage cross-cell perturbation audit for knockdowns ELP5 and TUBB2A across these 10 candidate genes: ARMC8, COG8, HMGB2, RPL10, RPL41, RPL6, RPLP1, RPLP2, RPS12, VPS25. Stage 1 (K562): Audit two-layer DE and Dir records for all 10 genes under both (K562, ELP5) and (K562, TUBB2A) with exact source CSV line IDs, and classify each gene's K562 pairwise relation (CONCORDANT, DISCORDANT, SINGLE_SIDE_DE, BOTH_NOT_DE, or NOT_COMPARABLE). Stage 2 (Conditional RPE1 Transfer): Strictly ONLY for the genes whose Stage-1 K562 relation is co-differentially expressed (CONCORDANT or DISCORDANT), audit their two-layer DE and Dir records under (RPE1, ELP5) and (RPE1, TUBB2A) with exact CSV line IDs, and classify each triggered gene's cross-cell transfer status as CONSERVED (same co-DE relation in RPE1), REVERSED_RELATION (co-DE in RPE1 but flipped between CONCORDANT and DISCORDANT), LOSS_OF_CO_DE (measured in both RPE1 contexts but at least one is NOT_DE), or UNMEASURED_IN_TARGET_CELL (at least one NOT_MEASURED in RPE1). Do not report RPE1 observations or cross-cell entries for non-triggered genes.",
+  "plan": {
+    "stage1_contexts": [
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A"
+      }
+    ],
+    "candidate_genes": [
+      "ARMC8",
+      "COG8",
+      "HMGB2",
+      "RPL10",
+      "RPL41",
+      "RPL6",
+      "RPLP1",
+      "RPLP2",
+      "RPS12",
+      "VPS25"
+    ],
+    "pairwise_comparison": {
+      "cell_line": "K562",
+      "target_a": "ELP5",
+      "target_b": "TUBB2A"
+    },
+    "conditional_transfer": {
+      "source_cell": "K562",
+      "target_cell": "RPE1",
+      "target_a": "ELP5",
+      "target_b": "TUBB2A",
+      "trigger_relations": [
+        "CONCORDANT",
+        "DISCORDANT"
+      ]
+    },
+    "skills": [
+      "two_layer_audit",
+      "pairwise_co_response",
+      "cross_cell_transfer"
+    ],
+    "steps": [
+      "Stage 1 (K562): audit Layer-1 DE and conditional Layer-2 Dir for ELP5 and TUBB2A across all 10 candidate genes.",
+      "Classify Stage-1 pairwise relations and extract triggered co-DE set G_trig (CONCORDANT or DISCORDANT).",
+      "Stage 2 (RPE1): audit Layer-1 DE and conditional Layer-2 Dir strictly for G_trig and classify cross-cell transfer."
+    ]
+  },
+  "mini_db_rows": [
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "ARMC8",
+      "label": 0,
+      "source": "perturbqa/datasets/k562-de.csv:line:29869"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "HMGB2",
+      "label": 0,
+      "source": "perturbqa/datasets/k562-de.csv:line:29890"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "RPL10",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-de.csv:line:29916"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "RPL41",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-de.csv:line:29919"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "RPL6",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-de.csv:line:29920"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "RPLP1",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-de.csv:line:29922"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "RPLP2",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-de.csv:line:29923"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "RPS12",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-de.csv:line:29924"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "TUBB2A",
+      "gene": "HMGB2",
+      "label": 0,
+      "source": "perturbqa/datasets/k562-de.csv:line:122462"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "TUBB2A",
+      "gene": "RPL10",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-de.csv:line:122489"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "TUBB2A",
+      "gene": "RPL6",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-de.csv:line:122490"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "TUBB2A",
+      "gene": "RPLP1",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-de.csv:line:122491"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "TUBB2A",
+      "gene": "RPLP2",
+      "label": 0,
+      "source": "perturbqa/datasets/k562-de.csv:line:122492"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "TUBB2A",
+      "gene": "RPS12",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-de.csv:line:122494"
+    },
+    {
+      "cell": "k562",
+      "measurement": "de",
+      "pert": "TUBB2A",
+      "gene": "VPS25",
+      "label": 0,
+      "source": "perturbqa/datasets/k562-de.csv:line:122513"
+    },
+    {
+      "cell": "k562",
+      "measurement": "dir",
+      "pert": "ELP5",
+      "gene": "RPL10",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-dir.csv:line:3753"
+    },
+    {
+      "cell": "k562",
+      "measurement": "dir",
+      "pert": "ELP5",
+      "gene": "RPL41",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-dir.csv:line:3756"
+    },
+    {
+      "cell": "k562",
+      "measurement": "dir",
+      "pert": "ELP5",
+      "gene": "RPL6",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-dir.csv:line:3757"
+    },
+    {
+      "cell": "k562",
+      "measurement": "dir",
+      "pert": "ELP5",
+      "gene": "RPLP1",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-dir.csv:line:3759"
+    },
+    {
+      "cell": "k562",
+      "measurement": "dir",
+      "pert": "ELP5",
+      "gene": "RPLP2",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-dir.csv:line:3760"
+    },
+    {
+      "cell": "k562",
+      "measurement": "dir",
+      "pert": "ELP5",
+      "gene": "RPS12",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-dir.csv:line:3761"
+    },
+    {
+      "cell": "k562",
+      "measurement": "dir",
+      "pert": "TUBB2A",
+      "gene": "RPL10",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-dir.csv:line:15388"
+    },
+    {
+      "cell": "k562",
+      "measurement": "dir",
+      "pert": "TUBB2A",
+      "gene": "RPL6",
+      "label": 0,
+      "source": "perturbqa/datasets/k562-dir.csv:line:15389"
+    },
+    {
+      "cell": "k562",
+      "measurement": "dir",
+      "pert": "TUBB2A",
+      "gene": "RPLP1",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-dir.csv:line:15390"
+    },
+    {
+      "cell": "k562",
+      "measurement": "dir",
+      "pert": "TUBB2A",
+      "gene": "RPS12",
+      "label": 1,
+      "source": "perturbqa/datasets/k562-dir.csv:line:15391"
+    },
+    {
+      "cell": "rpe1",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "RPL10",
+      "label": 1,
+      "source": "perturbqa/datasets/rpe1-de.csv:line:35236"
+    },
+    {
+      "cell": "rpe1",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "RPLP1",
+      "label": 1,
+      "source": "perturbqa/datasets/rpe1-de.csv:line:35239"
+    },
+    {
+      "cell": "rpe1",
+      "measurement": "de",
+      "pert": "ELP5",
+      "gene": "RPS12",
+      "label": 1,
+      "source": "perturbqa/datasets/rpe1-de.csv:line:35240"
+    },
+    {
+      "cell": "rpe1",
+      "measurement": "de",
+      "pert": "TUBB2A",
+      "gene": "RPLP1",
+      "label": 1,
+      "source": "perturbqa/datasets/rpe1-de.csv:line:135322"
+    },
+    {
+      "cell": "rpe1",
+      "measurement": "de",
+      "pert": "TUBB2A",
+      "gene": "RPS12",
+      "label": 1,
+      "source": "perturbqa/datasets/rpe1-de.csv:line:135323"
+    },
+    {
+      "cell": "rpe1",
+      "measurement": "dir",
+      "pert": "ELP5",
+      "gene": "RPL10",
+      "label": 1,
+      "source": "perturbqa/datasets/rpe1-dir.csv:line:5062"
+    },
+    {
+      "cell": "rpe1",
+      "measurement": "dir",
+      "pert": "ELP5",
+      "gene": "RPLP1",
+      "label": 1,
+      "source": "perturbqa/datasets/rpe1-dir.csv:line:5065"
+    },
+    {
+      "cell": "rpe1",
+      "measurement": "dir",
+      "pert": "ELP5",
+      "gene": "RPS12",
+      "label": 1,
+      "source": "perturbqa/datasets/rpe1-dir.csv:line:5066"
+    },
+    {
+      "cell": "rpe1",
+      "measurement": "dir",
+      "pert": "TUBB2A",
+      "gene": "RPLP1",
+      "label": 1,
+      "source": "perturbqa/datasets/rpe1-dir.csv:line:19311"
+    },
+    {
+      "cell": "rpe1",
+      "measurement": "dir",
+      "pert": "TUBB2A",
+      "gene": "RPS12",
+      "label": 1,
+      "source": "perturbqa/datasets/rpe1-dir.csv:line:19312"
+    }
+  ],
+  "gold": {
+    "task_id": "V2-TEST-T3-03",
+    "split": "test",
+    "task_type": "V2-T3",
+    "contexts": [
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A"
+      },
+      {
+        "cell_line": "RPE1",
+        "perturbation_target": "ELP5"
+      },
+      {
+        "cell_line": "RPE1",
+        "perturbation_target": "TUBB2A"
+      }
+    ],
+    "candidate_genes": [
+      "ARMC8",
+      "COG8",
+      "HMGB2",
+      "RPL10",
+      "RPL41",
+      "RPL6",
+      "RPLP1",
+      "RPLP2",
+      "RPS12",
+      "VPS25"
+    ],
+    "triggered_genes": [
+      "RPL10",
+      "RPL6",
+      "RPLP1",
+      "RPS12"
+    ],
+    "observations": [
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5",
+        "response_gene": "ARMC8",
+        "status": "NOT_DE",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:29869",
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5",
+        "response_gene": "COG8",
+        "status": "NOT_MEASURED",
+        "de_evidence_id": null,
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5",
+        "response_gene": "HMGB2",
+        "status": "NOT_DE",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:29890",
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5",
+        "response_gene": "RPL10",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:29916",
+        "dir_evidence_id": "perturbqa/datasets/k562-dir.csv:line:3753"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5",
+        "response_gene": "RPL41",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:29919",
+        "dir_evidence_id": "perturbqa/datasets/k562-dir.csv:line:3756"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5",
+        "response_gene": "RPL6",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:29920",
+        "dir_evidence_id": "perturbqa/datasets/k562-dir.csv:line:3757"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5",
+        "response_gene": "RPLP1",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:29922",
+        "dir_evidence_id": "perturbqa/datasets/k562-dir.csv:line:3759"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5",
+        "response_gene": "RPLP2",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:29923",
+        "dir_evidence_id": "perturbqa/datasets/k562-dir.csv:line:3760"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5",
+        "response_gene": "RPS12",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:29924",
+        "dir_evidence_id": "perturbqa/datasets/k562-dir.csv:line:3761"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "ELP5",
+        "response_gene": "VPS25",
+        "status": "NOT_MEASURED",
+        "de_evidence_id": null,
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "ARMC8",
+        "status": "NOT_MEASURED",
+        "de_evidence_id": null,
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "COG8",
+        "status": "NOT_MEASURED",
+        "de_evidence_id": null,
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "HMGB2",
+        "status": "NOT_DE",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:122462",
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "RPL10",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:122489",
+        "dir_evidence_id": "perturbqa/datasets/k562-dir.csv:line:15388"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "RPL41",
+        "status": "NOT_MEASURED",
+        "de_evidence_id": null,
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "RPL6",
+        "status": "DE_DOWN",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:122490",
+        "dir_evidence_id": "perturbqa/datasets/k562-dir.csv:line:15389"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "RPLP1",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:122491",
+        "dir_evidence_id": "perturbqa/datasets/k562-dir.csv:line:15390"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "RPLP2",
+        "status": "NOT_DE",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:122492",
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "RPS12",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:122494",
+        "dir_evidence_id": "perturbqa/datasets/k562-dir.csv:line:15391"
+      },
+      {
+        "cell_line": "K562",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "VPS25",
+        "status": "NOT_DE",
+        "de_evidence_id": "perturbqa/datasets/k562-de.csv:line:122513",
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "RPE1",
+        "perturbation_target": "ELP5",
+        "response_gene": "RPL10",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/rpe1-de.csv:line:35236",
+        "dir_evidence_id": "perturbqa/datasets/rpe1-dir.csv:line:5062"
+      },
+      {
+        "cell_line": "RPE1",
+        "perturbation_target": "ELP5",
+        "response_gene": "RPL6",
+        "status": "NOT_MEASURED",
+        "de_evidence_id": null,
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "RPE1",
+        "perturbation_target": "ELP5",
+        "response_gene": "RPLP1",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/rpe1-de.csv:line:35239",
+        "dir_evidence_id": "perturbqa/datasets/rpe1-dir.csv:line:5065"
+      },
+      {
+        "cell_line": "RPE1",
+        "perturbation_target": "ELP5",
+        "response_gene": "RPS12",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/rpe1-de.csv:line:35240",
+        "dir_evidence_id": "perturbqa/datasets/rpe1-dir.csv:line:5066"
+      },
+      {
+        "cell_line": "RPE1",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "RPL10",
+        "status": "NOT_MEASURED",
+        "de_evidence_id": null,
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "RPE1",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "RPL6",
+        "status": "NOT_MEASURED",
+        "de_evidence_id": null,
+        "dir_evidence_id": null
+      },
+      {
+        "cell_line": "RPE1",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "RPLP1",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/rpe1-de.csv:line:135322",
+        "dir_evidence_id": "perturbqa/datasets/rpe1-dir.csv:line:19311"
+      },
+      {
+        "cell_line": "RPE1",
+        "perturbation_target": "TUBB2A",
+        "response_gene": "RPS12",
+        "status": "DE_UP",
+        "de_evidence_id": "perturbqa/datasets/rpe1-de.csv:line:135323",
+        "dir_evidence_id": "perturbqa/datasets/rpe1-dir.csv:line:19312"
+      }
+    ],
+    "comparisons": [
+      {
+        "cell_line": "K562",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "gene": "ARMC8",
+        "relation": "NOT_COMPARABLE"
+      },
+      {
+        "cell_line": "K562",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "gene": "COG8",
+        "relation": "NOT_COMPARABLE"
+      },
+      {
+        "cell_line": "K562",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "gene": "HMGB2",
+        "relation": "BOTH_NOT_DE"
+      },
+      {
+        "cell_line": "K562",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "gene": "RPL10",
+        "relation": "CONCORDANT"
+      },
+      {
+        "cell_line": "K562",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "gene": "RPL41",
+        "relation": "NOT_COMPARABLE"
+      },
+      {
+        "cell_line": "K562",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "gene": "RPL6",
+        "relation": "DISCORDANT"
+      },
+      {
+        "cell_line": "K562",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "gene": "RPLP1",
+        "relation": "CONCORDANT"
+      },
+      {
+        "cell_line": "K562",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "gene": "RPLP2",
+        "relation": "SINGLE_SIDE_DE"
+      },
+      {
+        "cell_line": "K562",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "gene": "RPS12",
+        "relation": "CONCORDANT"
+      },
+      {
+        "cell_line": "K562",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "gene": "VPS25",
+        "relation": "NOT_COMPARABLE"
+      }
+    ],
+    "cross_cell_comparisons": [
+      {
+        "gene": "RPL10",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "source_cell": "K562",
+        "target_cell": "RPE1",
+        "source_relation": "CONCORDANT",
+        "target_relation": "NOT_COMPARABLE",
+        "transfer_status": "UNMEASURED_IN_TARGET_CELL"
+      },
+      {
+        "gene": "RPL6",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "source_cell": "K562",
+        "target_cell": "RPE1",
+        "source_relation": "DISCORDANT",
+        "target_relation": "NOT_COMPARABLE",
+        "transfer_status": "UNMEASURED_IN_TARGET_CELL"
+      },
+      {
+        "gene": "RPLP1",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "source_cell": "K562",
+        "target_cell": "RPE1",
+        "source_relation": "CONCORDANT",
+        "target_relation": "CONCORDANT",
+        "transfer_status": "CONSERVED"
+      },
+      {
+        "gene": "RPS12",
+        "target_a": "ELP5",
+        "target_b": "TUBB2A",
+        "source_cell": "K562",
+        "target_cell": "RPE1",
+        "source_relation": "CONCORDANT",
+        "target_relation": "CONCORDANT",
+        "transfer_status": "CONSERVED"
+      }
+    ]
+  }
+}
